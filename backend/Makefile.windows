@@ -1,0 +1,37 @@
+CC = gcc
+CFLAGS = -fopenmp -Wall -Wextra -std=c99
+LDFLAGS = -fopenmp -lm
+SERVER_CFLAGS = -fopenmp -Wall -Wextra -std=c99 -I./include
+SERVER_LDFLAGS = -fopenmp -lm -lws2_32
+
+# Default target
+all: prime_computer server
+
+# Build the prime computation library
+prime_computer: src/prime_computer.c
+	$(CC) $(CFLAGS) -c src/prime_computer.c -o build/prime_computer.o
+
+# Build the HTTP server (Windows version)
+server: src/server_windows.c build/prime_computer.o
+	$(CC) $(SERVER_CFLAGS) src/server_windows.c build/prime_computer.o -o build/server.exe $(SERVER_LDFLAGS)
+
+# Create build directory
+build:
+	mkdir -p build
+
+# Clean build artifacts
+clean:
+	rm -rf build
+
+# Run the server
+run: all
+	./build/server.exe
+
+# Install dependencies
+install-deps:
+	@echo "For Windows, ensure you have:"
+	@echo "1. GCC compiler with OpenMP support (MinGW-w64 recommended)"
+	@echo "2. Windows SDK for winsock2.h"
+	@echo "3. Or use Visual Studio Build Tools"
+
+.PHONY: all clean run install-deps

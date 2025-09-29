@@ -1,0 +1,19 @@
+{
+  "demo": {
+    "description": "Parallel Prime Computer Demo Configuration",
+    "defaultLimit": 100000,
+    "testLimits": [10000, 50000, 100000, 250000],
+    "simulationMode": {
+      "enabled": true,
+      "description": "Fallback simulation when backend is unavailable",
+      "performanceGain": 0.4
+    },
+    "api": {
+      "baseUrl": "http://localhost:8080",
+      "timeout": 30000,
+      "endpoints": {
+        "compute": "/compute"
+      }
+    }
+  }
+}
